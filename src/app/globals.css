@@ -9,7 +9,7 @@
 }
 
 :root {
-  --bg: #757070;
+  --bg: #575252;
   --fg: #ffffff;
   --muted: #f6f2f2;
   --border: #e0e0e0;
@@ -43,6 +43,14 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Conteúdo acima do canvas de relâmpagos (z-index: 0). */
+.site-layer {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
 }
 
