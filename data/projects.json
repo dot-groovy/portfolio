@@ -1,5 +1,23 @@
 [
   {
+    "id": "003",
+    "title": "SOC Triage Assistant",
+    "description": "Python application with AI that triages raw security alerts and logs, transforming them into analyst-ready incident reports with just one click and automating the repetitive first step of a SOC analyst's work. Extracts IOCs and enriches them with threat intelligence from VirusTotal and AbuseIPDB, detects attacker behaviour through 12 Sigma-inspired detection rules, and maps activities to the MITRE ATT&CK framework using RAG with ChromaDB. A local LLM, powered by Ollama, generates reports with severity levels, confidence scores, and incident response recommendations, ensuring that logs never leave the machine. Includes anti-hallucination guardrails, ensuring that the model grounds its responses exclusively in the provided evidence and techniques. Streamlit interface with 26 automated tests.",
+    "tags": ["Python", "Ollama", "ChromaDB", "RAG", "MITRE ATT&CK", "Sigma", "VirusTotal", "AbuseIPDB", "Streamlit"],
+    "date": "2026-09",
+    "github": "https://github.com/dot-groovy/SOC-Triage-AI",
+    "videos": [
+      "/videos/SOCtriageassistant/Video0.mp4",
+      "/videos/SOCtriageassistant/Video_1.mp4",
+      "/videos/SOCtriageassistant/Video_2.mp4"
+    ],
+    "images": [
+      "/images/SOCtriageassistant/print0.jpg",
+      "/images/SOCtriageassistant/print1.jpg",
+      "/images/SOCtriageassistant/print2.jpg"
+    ]
+  },
+  {
     "id": "001",
     "title": "Fleet Management - AI Assistant",
     "description": "ASP.NET Core MVC app to manage drivers, vehicles, and maintenance records. Role-based access (Admin/User), SQL Server with EF Core migrations, stored procedures, delete-audit triggers, and PDF exports with optional email delivery. Includes a AI assistant, that answers natural-language questions about fleet data using LLM function calling, with read-only, GDPR-aware data access.",
