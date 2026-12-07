@@ -69,9 +69,10 @@ export default function ProjectMediaCarousel({
     [slides.length]
   );
 
-  const goNext = useCallback(() => {
-    go(index + 1);
-  }, [go, index]);
+  const advanceAfterVideoEnd = useCallback(() => {
+    resumeTimeRef.current = 0;
+    setIndex((i) => (slides.length <= 1 ? i : (i + 1) % slides.length));
+  }, [slides.length]);
 
   const openZoom = useCallback(() => {
     if (slides[index]?.kind === "video" && videoRef.current) {
@@ -170,7 +171,7 @@ export default function ProjectMediaCarousel({
         muted
         preload="auto"
         playsInline
-        onEnded={goNext}
+        onEnded={advanceAfterVideoEnd}
       />
     );
   };
@@ -198,6 +199,7 @@ export default function ProjectMediaCarousel({
         controlsList="nofullscreen"
         preload="auto"
         playsInline
+        onEnded={advanceAfterVideoEnd}
         onClick={stopMediaClick}
       />
     );
