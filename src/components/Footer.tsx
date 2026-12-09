@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <span className="site-meta site-meta--sm">ORIGINAL</span>
+      <span className="site-footer-copy">© original 2026</span>
       <div className="footer-links">
         <a
           href="https://github.com/dot-groovy"
