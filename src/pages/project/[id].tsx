@@ -30,6 +30,7 @@ export default async function ProjectPage({ id }: ProjectPageProps) {
       <main className="main-content project-detail fade-in">
         <BackLink />
 
+        <div className="project-detail-content">
         <h1>{project.title}</h1>
 
         <div className="project-detail-meta">
@@ -84,6 +85,7 @@ export default async function ProjectPage({ id }: ProjectPageProps) {
             mediaZoom={project.mediaZoom}
           />
         )}
+        </div>
       </main>
       <Footer />
     </div>

@@ -422,10 +422,18 @@ img {
   padding-top: 16px;
 }
 
+.project-detail.fade-in {
+  animation: none;
+}
+
+.project-detail.fade-in .project-detail-content,
+.about-page.fade-in .about-page-content {
+  animation: fadeIn 0.4s ease both;
+}
+
 .project-detail-back {
-  position: sticky;
-  top: 10px;
-  z-index: 60;
+  position: relative;
+  z-index: 2;
   font-size: 0.8rem;
   color: var(--muted);
   display: inline-flex;

@@ -8,6 +8,7 @@ export default async function AboutPage() {
       <Header />
       <main className="main-content about-page fade-in">
         <BackLink />
+        <div className="about-page-content">
         <p className="site-meta about-location">Location: Portugal</p>
         <p className="about-text">
           Since childhood, I have been curious about the world of technology and
@@ -19,6 +20,7 @@ export default async function AboutPage() {
           learning, creating, and exploring new possibilities through
           technology.
         </p>
+        </div>
       </main>
       <Footer />
     </div>
