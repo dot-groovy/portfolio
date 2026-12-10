@@ -7,6 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const pagesBase = process.env.GITHUB_PAGES === "true" ? "/portfolio/" : "/";
 
 export default defineConfig({
+  basePath: pagesBase,
   vite: {
     base: pagesBase,
     plugins: [react()],
