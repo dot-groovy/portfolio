@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import BackLink from "@/components/BackLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectMediaCarousel from "@/components/ProjectMediaCarousel";
@@ -36,9 +36,7 @@ export default async function ProjectPage({ params }: Props) {
     <div className="page-wrapper">
       <Header />
       <main className="main-content project-detail fade-in">
-        <Link href="/" className="project-detail-back">
-          &larr; back
-        </Link>
+        <BackLink />
 
         <h1>{project.title}</h1>
 

@@ -94,6 +94,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
+  pointer-events: none;
   background: transparent;
   padding: 12px 0 10px;
   margin-bottom: 40px;
@@ -107,11 +108,13 @@ img {
 /* Portfolio e About ficam na mesma coluna, por baixo do botão do tema. */
 .site-header-theme {
   margin-bottom: 8px;
+  pointer-events: auto;
 }
 
 .site-nav {
   display: flex;
   gap: 24px;
+  pointer-events: auto;
 }
 
 .site-nav--stacked {
@@ -257,18 +260,64 @@ img {
 }
 
 
+.project-entry-link {
+  display: block;
+  perspective: 1050px;
+}
+
 .project-entry {
+  position: relative;
+  margin-bottom: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.project-entry-motion {
+  --depth: 0;
   position: relative;
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: 16px;
   padding: 16px 8px 16px 18px;
-  margin-bottom: 4px;
-  overflow: hidden;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.25s;
+  overflow: visible;
+  border-radius: 6px;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-entry-plane {
+  position: absolute;
+  inset: 6px 2px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--holo) calc(14% + var(--depth) * 24%), transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--holo) calc(var(--depth) * 7%), transparent),
+    transparent 62%
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) calc(var(--depth) * 8%), transparent);
+  opacity: calc(0.08 + var(--depth) * 0.32);
+  transform: translateZ(-20px);
+  pointer-events: none;
+}
+
+.project-date,
+.project-body {
+  transform-style: preserve-3d;
+}
+
+.project-date {
+  transform: translateZ(calc(var(--depth) * 8px));
+}
+
+.project-body {
+  transform: translateZ(calc(var(--depth) * 14px));
+}
+
+.project-body h3 {
+  transform: translateZ(calc(var(--depth) * 5px));
 }
 
 .project-body h3,
@@ -277,9 +326,10 @@ img {
   text-shadow: 0 0 10px var(--bg), 0 1px 2px var(--bg);
 }
 
-.project-entry::before {
+.project-entry-motion::before {
   content: "";
   position: absolute;
+  z-index: 2;
   left: 0;
   top: 10px;
   bottom: 10px;
@@ -289,9 +339,10 @@ img {
   box-shadow: 0 0 8px var(--holo);
 }
 
-.project-entry::after {
+.project-entry-motion::after {
   content: "";
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   height: 1px;
@@ -302,15 +353,11 @@ img {
   pointer-events: none;
 }
 
-.project-entry:hover {
-  transform: translateX(6px);
-}
-
-.project-entry:hover::before {
+.project-entry:hover .project-entry-motion::before {
   opacity: 1;
 }
 
-.project-entry:hover::after {
+.project-entry:hover .project-entry-motion::after {
   opacity: 0.85;
   animation: holo-scan 1.15s linear infinite;
 }
@@ -321,6 +368,7 @@ img {
   color: var(--muted);
   padding-top: 2px;
   white-space: nowrap;
+  position: relative;
 }
 
 .project-body h3 {
@@ -328,6 +376,7 @@ img {
   font-weight: 500;
   margin-bottom: 4px;
   transition: text-shadow 0.2s;
+  transform-style: preserve-3d;
 }
 
 .project-entry:hover .project-body h3 {
@@ -374,17 +423,24 @@ img {
 }
 
 .project-detail-back {
+  position: sticky;
+  top: 10px;
+  z-index: 60;
   font-size: 0.8rem;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  width: fit-content;
   margin-bottom: 40px;
-  transition: color 0.2s;
+  background: transparent;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--holo) 55%, transparent);
+  transition: color 0.2s, text-shadow 0.2s;
 }
 
 .project-detail-back:hover {
   color: var(--fg);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--holo) 75%, transparent);
 }
 
 .project-detail h1 {
@@ -663,14 +719,10 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-entry:hover::after {
+  .project-entry:hover .project-entry-motion::after {
     animation: none;
     opacity: 0.5;
     top: 50%;
-  }
-
-  .project-entry:hover {
-    transform: none;
   }
 }
 
@@ -713,7 +765,7 @@ img {
     margin-bottom: 32px;
   }
 
-  .project-entry {
+  .project-entry-motion {
     grid-template-columns: 1fr;
     gap: 4px;
   }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Link from "next/link";
+import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,9 +13,7 @@ export default function AboutPage() {
     <div className="page-wrapper">
       <Header />
       <main className="main-content about-page fade-in">
-        <Link href="/" className="project-detail-back">
-          &larr; back
-        </Link>
+        <BackLink />
         <p className="site-meta about-location">Location: Portugal</p>
         <p className="about-text">
           Since childhood, I have been curious about the world of technology and

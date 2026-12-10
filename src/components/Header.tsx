@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import { homePath, withBasePath } from "@/lib/paths";
 
 export default function Header() {
   return (

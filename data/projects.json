@@ -39,7 +39,7 @@
     "id": "002",
     "title": "LocalApp",
     "description": "Cross-platform mobile application that tracks your day in the background: GPS routes, visit duration, and detection of travel on foot or by transport. Data is stored locally on the device using SQLite. Includes a timeline detailing your routes, a map displaying routes, daily summaries, and dashboard charts. Resumes tracking after the device restarts through background location tasks.",
-    "tags": ["Expo", "React Native", "TypeScript", "SQLite", "GPS"],
+    "tags": ["Expo", "React Native", "Typescript", "SQLite", "GPS"],
     "date": "2026-04",
     "github": "https://github.com/dot-groovy/mobileLocalapp",
     "videos": [

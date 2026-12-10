@@ -51,7 +51,18 @@ export default function LightningCanvas() {
 
     const onPointerMove = (event: PointerEvent) => {
       if (reducedMotion) return;
-      pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+      const project =
+        event.target instanceof Element
+          ? event.target.closest(".project-entry")
+          : null;
+      if (!project) {
+        pointer.x = 0;
+        pointer.y = 0;
+        return;
+      }
+      const rect = project.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = 1 - ((event.clientY - rect.top) / rect.height) * 2;
     };
     window.addEventListener("pointermove", onPointerMove);
 
@@ -61,7 +72,8 @@ export default function LightningCanvas() {
       const dark = isDarkTheme();
       const dt = Math.min(0.05, (now - lastFrame) / 1000);
       lastFrame = now;
-      lookX += (pointer.x - lookX) * (1 - Math.exp(-3 * dt));
+      const ease = 1 - Math.exp(-3 * dt);
+      lookX += (pointer.x - lookX) * ease;
 
       if (now > nextStrike) {
         const strikeX = w * (0.5 + lookX * 0.42);
