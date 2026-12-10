@@ -1,6 +1,5 @@
-import Link from "next/link";
+import { Link } from "waku";
 import ThemeToggle from "@/components/ThemeToggle";
-import { homePath, withBasePath } from "@/lib/paths";
 
 export default function Header() {
   return (
@@ -9,8 +8,8 @@ export default function Header() {
         <ThemeToggle />
       </div>
       <nav className="site-nav site-nav--stacked" aria-label="Main">
-        <Link href="/">portfolio.</Link>
-        <Link href="/about">about.</Link>
+        <Link to="/">portfolio.</Link>
+        <Link to="/about">about.</Link>
       </nav>
     </header>
   );

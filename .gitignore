@@ -1,8 +1,9 @@
 node_modules/
 .next/
+dist/
 out/
 build/
 *.tsbuildinfo
-next-env.d.ts
 .env
 .env.local
+src/pages.gen.ts

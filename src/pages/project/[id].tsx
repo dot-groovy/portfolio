@@ -1,32 +1,24 @@
-import Image from "next/image";
 import BackLink from "@/components/BackLink";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import ProjectMediaCarousel from "@/components/ProjectMediaCarousel";
 import { getProjectById, getProjects } from "@/lib/projects";
-import { notFound } from "next/navigation";
+import { assetBasePath } from "@/lib/paths";
 
-// Necessário para build estático (GitHub Pages).
-export function generateStaticParams() {
-  return getProjects().map((project) => ({ id: project.id }));
-}
+type ProjectPageProps = { id: string };
 
-interface Props {
-  params: Promise<{ id: string }>;
-}
-
-export default async function ProjectPage({ params }: Props) {
-  const { id } = await params;
+export default async function ProjectPage({ id }: ProjectPageProps) {
   const project = getProjectById(id);
-
-  if (!project) notFound();
+  if (!project) {
+    throw new Error(`Project not found: ${id}`);
+  }
 
   const date = new Date(project.date).toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
   });
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const basePath = assetBasePath();
   const hasCarousel =
     (project.images?.length ?? 0) > 0 ||
     (project.videos?.length ?? 0) > 0 ||
@@ -47,8 +39,8 @@ export default async function ProjectPage({ params }: Props) {
 
         {!hasCarousel && project.image && (
           <div className="project-detail-image">
-            <Image
-              src={project.image}
+            <img
+              src={`${basePath}${project.image}`}
               alt={project.title}
               width={720}
               height={400}
@@ -97,3 +89,9 @@ export default async function ProjectPage({ params }: Props) {
     </div>
   );
 }
+
+export const getConfig = async () =>
+  ({
+    render: "static",
+    staticPaths: getProjects().map((project) => project.id),
+  }) as const;

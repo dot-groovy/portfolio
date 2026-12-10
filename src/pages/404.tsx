@@ -1,9 +1,8 @@
-import Link from "next/link";
-import Header from "@/components/Header";
+import { Link } from "waku";
 import Footer from "@/components/Footer";
-import { homePath } from "@/lib/paths";
+import Header from "@/components/Header";
 
-export default function NotFound() {
+export default async function NotFoundPage() {
   return (
     <div className="page-wrapper">
       <Header />
@@ -11,7 +10,7 @@ export default function NotFound() {
         <div className="not-found fade-in">
           <h1>404</h1>
           <p>
-            Nothing here. <Link href={homePath()}>Go back</Link>.
+            Nothing here. <Link to="/">Go back</Link>.
           </p>
         </div>
       </main>
@@ -19,3 +18,8 @@ export default function NotFound() {
     </div>
   );
 }
+
+export const getConfig = async () =>
+  ({
+    render: "static",
+  }) as const;

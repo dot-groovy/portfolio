@@ -1,6 +1,6 @@
 "use client";
 
-// Chakra UI + next-themes (class light/dark no <html> → globals.css).
+// Chakra UI + next-themes (class light/dark no <html> → styles.css).
 import { LightningCanvasBackground } from "@/components/LightningCanvasDynamic";
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { ThemeProvider } from "next-themes";

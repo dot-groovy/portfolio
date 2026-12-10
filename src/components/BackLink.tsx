@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { homePath } from "@/lib/paths";
+import { Link, useRouter } from "waku";
 
 type Props = {
   className?: string;
@@ -12,11 +10,9 @@ export default function BackLink({
   className = "project-detail-back",
 }: Props) {
   const router = useRouter();
-  const home = homePath();
-
   return (
     <Link
-      href={home}
+      to="/"
       className={className}
       onClick={(e) => {
         if (

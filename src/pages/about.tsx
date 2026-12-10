@@ -1,14 +1,8 @@
-import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import BackLink from "@/components/BackLink";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About me and my path in technology.",
-};
-
-export default function AboutPage() {
+export default async function AboutPage() {
   return (
     <div className="page-wrapper">
       <Header />
@@ -30,3 +24,8 @@ export default function AboutPage() {
     </div>
   );
 }
+
+export const getConfig = async () =>
+  ({
+    render: "static",
+  }) as const;

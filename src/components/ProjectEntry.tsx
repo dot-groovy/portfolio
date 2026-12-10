@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "waku";
 import { PointerEvent, useEffect, useRef } from "react";
 import { Project } from "@/types";
 
@@ -121,7 +121,7 @@ export default function ProjectEntry({ project, index }: Props) {
   };
 
   return (
-    <Link href={`/project/${project.id}`} className="project-entry-link">
+    <Link to={`/project/${project.id}`} className="project-entry-link">
       <article
         className={`project-entry fade-in ${staggerClass}`}
         onPointerEnter={onPointerEnter}
