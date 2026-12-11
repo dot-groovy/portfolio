@@ -6,6 +6,7 @@ interface Props {
   projects: Project[];
 }
 
+
 export default function Timeline({ projects }: Props) {
   const grouped = groupByYear(projects);
   const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));

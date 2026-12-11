@@ -1,5 +1,7 @@
 "use client";
 
+
+
 import {
   useCallback,
   useEffect,
@@ -21,6 +23,7 @@ interface Props {
 type Slide =
   | { kind: "image"; src: string; alt: string }
   | { kind: "video"; src: string };
+
 
 export default function ProjectMediaCarousel({
   basePath,
@@ -61,6 +64,7 @@ export default function ProjectMediaCarousel({
   const lightboxVideoRef = useRef<HTMLVideoElement>(null);
   const resumeTimeRef = useRef(0);
 
+  
   const go = useCallback(
     (next: number) => {
       if (slides.length === 0) return;
@@ -69,11 +73,13 @@ export default function ProjectMediaCarousel({
     [slides.length]
   );
 
+  
   const advanceAfterVideoEnd = useCallback(() => {
     resumeTimeRef.current = 0;
     setIndex((i) => (slides.length <= 1 ? i : (i + 1) % slides.length));
   }, [slides.length]);
 
+  
   const openZoom = useCallback(() => {
     if (slides[index]?.kind === "video" && videoRef.current) {
       resumeTimeRef.current = videoRef.current.currentTime;
@@ -81,6 +87,7 @@ export default function ProjectMediaCarousel({
     setExpanded(true);
   }, [index, slides]);
 
+  
   const closeZoom = useCallback(() => {
     setExpanded(false);
   }, []);
@@ -119,6 +126,7 @@ export default function ProjectMediaCarousel({
     });
   }, [expanded, index, slides]);
 
+  
   const goInZoom = useCallback(
     (next: number) => {
       resumeTimeRef.current = 0;
@@ -151,7 +159,6 @@ export default function ProjectMediaCarousel({
   const renderCarouselSlide = (current: Slide) => {
     if (current.kind === "image") {
       return (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={current.src}
           alt={current.alt}
@@ -179,7 +186,6 @@ export default function ProjectMediaCarousel({
   const renderZoomSlide = (current: Slide) => {
     if (current.kind === "image") {
       return (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={current.src}
           alt={current.alt}

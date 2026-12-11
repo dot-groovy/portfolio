@@ -38,6 +38,7 @@ export default function ProjectEntry({ project, index }: Props) {
     return () => cancelAnimationFrame(frame.current);
   }, []);
 
+  
   const tick = (now: number) => {
     const dt = Math.min(0.05, (now - last.current) / 1000);
     last.current = now;

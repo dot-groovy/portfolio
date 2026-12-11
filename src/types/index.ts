@@ -1,4 +1,3 @@
-// Campos de media: videos[] (ordem do carrossel), depois images[].
 export interface Project {
   id: string;
   title: string;

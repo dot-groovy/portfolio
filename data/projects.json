@@ -2,8 +2,8 @@
   {
     "id": "003",
     "title": "SOC Triage Assistant",
-    "description": "Python application with AI that triages raw security alerts and logs, transforming them into analyst-ready incident reports with just one click and automating the repetitive first step of a SOC analyst's work. Extracts IOCs and enriches them with threat intelligence from VirusTotal and AbuseIPDB, detects attacker behaviour through 12 Sigma-inspired detection rules, and maps activities to the MITRE ATT&CK framework using RAG with ChromaDB. A local LLM, powered by Ollama, generates reports with severity levels, confidence scores, and incident response recommendations, ensuring that logs never leave the machine. Includes anti-hallucination guardrails, ensuring that the model grounds its responses exclusively in the provided evidence and techniques. Streamlit interface with 26 automated tests.",
-    "tags": ["Python", "Ollama", "ChromaDB", "RAG", "MITRE ATT&CK", "Sigma", "VirusTotal", "AbuseIPDB", "Streamlit"],
+    "description": "A Python and AI application that turns security alerts and raw logs into triage reports ready for the analyst. It extracts indicators and enriches them in VirusTotal and AbuseIPDB, detects attacker behaviour with 12 fixed rules linked to MITRE ATT&CK, and looks up related techniques with RAG on a local index in ChromaDB. The local model writes the severity, the confidence and the response steps for the log. The code removes techniques and indicators that are not in the alert and does not let the severity fall below what the rules and the sources have already shown. To calibrate the result and measure precision, it compares the report with the severity and the MITRE techniques already defined for five known alerts.",
+    "tags": ["Python", "Ollama", "ChromaDB", "RAG","Evaluation process", "MITRE ATT&CK", "VirusTotal", "AbuseIPDB"],
     "date": "2026-09",
     "github": "https://github.com/dot-groovy/SOC-Triage-AI",
     "videos": [
@@ -12,6 +12,7 @@
       "/videos/SOCtriageassistant/Video_2.mp4"
     ],
     "images": [
+      "/images/SOCtriageassistant/print00.jpg",
       "/images/SOCtriageassistant/print0.jpg",
       "/images/SOCtriageassistant/print1.jpg",
       "/images/SOCtriageassistant/print2.jpg"

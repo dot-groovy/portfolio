@@ -5,6 +5,7 @@ export type Bolt = {
   branches: Point[][];
 };
 
+
 function subdivide(
   x1: number,
   y1: number,
@@ -20,6 +21,7 @@ function subdivide(
   const r = subdivide(mx, my, x2, y2, displace * 0.52, min);
   return [...l, ...r.slice(1)];
 }
+
 
 export function makeBolt(w: number, h: number, originX?: number): Bolt {
   const sx =
@@ -52,6 +54,7 @@ export type Particle = {
 
 export const PARTICLE_COUNT = 50;
 
+
 export function createParticles(w: number, h: number): Particle[] {
   const particles: Particle[] = [];
   for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -65,6 +68,7 @@ export function createParticles(w: number, h: number): Particle[] {
   }
   return particles;
 }
+
 
 export function drawBoltPath(
   ctx: CanvasRenderingContext2D,
@@ -90,6 +94,7 @@ export function drawBoltPath(
   ctx.stroke();
   ctx.shadowBlur = 0;
 }
+
 
 export function drawStormSky(
   ctx: CanvasRenderingContext2D,

@@ -1,5 +1,7 @@
 "use client";
 
+
+
 import { Box, Flex } from "@chakra-ui/react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -24,6 +26,7 @@ function Sun({ color }: { color: string }) {
     </svg>
   );
 }
+
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();

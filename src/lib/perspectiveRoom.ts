@@ -1,9 +1,8 @@
-/** Grelha em perspetiva (chão + paredes), inspirada no diorama craftz.dog — em 2D canvas. */
-
 export type RoomPalette = {
   rgb: [number, number, number];
   baseAlpha: number;
 };
+
 
 export function getRoomPalette(isDark: boolean): RoomPalette {
   if (isDark) {
@@ -38,10 +37,7 @@ function depthOf(index: number, count: number, drift: number) {
   return (index / count + drift) % 1;
 }
 
-/**
- * Uma linha transversal do túnel. `u` é a posição no ecrã (0 no horizonte, 1 em baixo)
- * e a meia-largura é proporcional a `u`, para a linha acabar exatamente nos raios laterais.
- */
+
 function crossbar(z: number, horizonY: number, h: number, w: number, cx: number) {
   const fadeIn = Math.min(1, z / 0.16);
   const u = Math.pow(z, 1.7);
@@ -49,6 +45,7 @@ function crossbar(z: number, horizonY: number, h: number, w: number, cx: number)
   const half = u * w * HALF_SHARE;
   return { y, x1: cx - half, x2: cx + half, fadeIn, u };
 }
+
 
 export function drawPerspectiveRoom(
   ctx: CanvasRenderingContext2D,
@@ -113,7 +110,6 @@ export function drawPerspectiveRoom(
     stroke(ctx, rgb, a(0.12 * fadeIn), cx - half, ceilY, cx + half, ceilY);
   }
 
-  // Escurecer cantos (profundidade, estilo craftz / night)
   const vig = ctx.createRadialGradient(cx, horizonY, w * 0.05, cx, h * 0.55, w * 0.85);
   vig.addColorStop(0, "rgba(0,0,0,0)");
   vig.addColorStop(
