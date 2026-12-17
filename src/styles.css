@@ -161,7 +161,8 @@ img {
 }
 
 .about-location {
-  margin-bottom: 24px;
+  margin-bottom: 0;
+  line-height: 1.25;
 }
 
 .about-text {
@@ -169,6 +170,14 @@ img {
   line-height: 1.8;
   color: var(--fg);
   text-align: justify;
+}
+
+.about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  line-height: 1.25;
+  margin-bottom: 24px;
 }
 
 .site-footer-copy {

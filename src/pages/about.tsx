@@ -10,6 +10,10 @@ export default async function AboutPage() {
         <BackLink />
         <div className="about-page-content">
         <p className="site-meta about-location">Location: Portugal</p>
+        <p className="site-meta about-contact">
+          <span>Email: luanmatheusiza@hotmail.com</span>
+          <span>Phone: +351 965 575 178</span>
+        </p>
         <p className="about-text">
           Since childhood, I have been curious about the world of technology and
           its potential to transform the world and make our daily lives easier.
